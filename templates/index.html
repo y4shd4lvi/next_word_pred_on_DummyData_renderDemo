@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Word Prediction</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f6f9fc;
+            text-align: center;
+            margin: 0;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+        }
+        form {
+            background: #fff;
+            display: inline-block;
+            padding: 25px 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        input[type=text], select {
+            padding: 10px;
+            width: 280px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: #007bff;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .output {
+            margin-top: 30px;
+            font-size: 1.2em;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Next Word Prediction</h1>
+    <form method="POST">
+        <input type="text" name="input_text" placeholder="Enter a word or phrase..." value="{{ input_text }}" required><br>
+        
+        <label for="num_words"><strong>Number of words to predict:</strong></label><br>
+        <select name="num_words">
+            {% for i in range(1, 11) %}
+            <option value="{{ i }}" {% if num_words == i %}selected{% endif %}>{{ i }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if output_text %}
+    <div class="output">
+        <p><strong>Predicted text:</strong> {{ output_text }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
